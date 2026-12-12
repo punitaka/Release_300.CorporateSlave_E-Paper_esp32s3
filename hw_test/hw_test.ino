@@ -40,15 +40,26 @@ static const int LED2_PIN = 21;
 static const int KEY_PIN = 1;
 
 static bool alert_on = false;
-static bool buzzing = false;  // いま、ブザーが鳴っているか(状態が変わるときだけ、tone() や noTone() を呼ぶ)
+static bool buzzing = false;  // いま、ブザーが鳴っているか(状態が変わるときだけ、音を出す・止める)
 static unsigned long alert_t0 = 0;
 static bool key_down = false;
 static unsigned long key_ms = 0;
 
+// ブザーのピンは、起動時に1回だけ LEDC(PWM)につなぎ、そのあとは切り離さない。
+// tone() と noTone() は使わない(noTone() の後始末は別のタスクで後から実行されるため、直後に pinMode() すると、
+// 同じメモリを2回解放して、異常終了することがあった)
+static const uint8_t BUZZER_BITS = 10;
+
 void buzzer_idle() {
-  noTone(BUZZER_PIN);
+  ledcWrite(BUZZER_PIN, (1 << BUZZER_BITS) - 1);  // 停止中は HIGH(LOWで鳴るモジュール)
+}
+
+// 起動時に1回だけ呼ぶ
+void buzzer_init() {
   pinMode(BUZZER_PIN, OUTPUT);
-  digitalWrite(BUZZER_PIN, HIGH);  // 停止中は HIGH(LOWで鳴るモジュール)
+  digitalWrite(BUZZER_PIN, HIGH);
+  ledcAttach(BUZZER_PIN, 1000, BUZZER_BITS);
+  buzzer_idle();
 }
 
 void leds_off() {
@@ -58,7 +69,7 @@ void leds_off() {
 
 void setup() {
   Serial.begin(115200);
-  buzzer_idle();
+  buzzer_init();
   pinMode(LED1_PIN, OUTPUT);
   pinMode(LED2_PIN, OUTPUT);
   leds_off();
@@ -80,7 +91,7 @@ void setup() {
   delay(300);
 
   Serial.println("ブザーを鳴らします(2kHz、約0.5秒)");
-  tone(BUZZER_PIN, 2000);
+  ledcWriteTone(BUZZER_PIN, 2000);
   delay(500);
   buzzer_idle();
 
@@ -117,7 +128,7 @@ void loop() {
     if (want != buzzing) {
       buzzing = want;
       if (want) {
-        tone(BUZZER_PIN, 1500);
+        ledcWriteTone(BUZZER_PIN, 1500);
       } else {
         buzzer_idle();
       }

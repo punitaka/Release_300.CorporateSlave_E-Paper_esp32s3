@@ -758,10 +758,22 @@ static const float BPM = 190.0f;
 static const float NOTE_GAP_RATIO = 0.08f;        // 各音符の間に入れる無音の比率
 static const unsigned long REPEAT_WAIT_MS = 3000; // 1フレーズのあとの待ち時間
 
+// ブザーのピンは、起動時に1回だけ LEDC(PWM)につなぎ、そのあとは切り離さない。
+// tone() と noTone() は使わない(noTone() の後始末は別のタスクで後から実行されるため、直後に pinMode() すると、
+// 同じメモリを2回解放して、異常終了することがあった)
+static const uint8_t BUZZER_BITS = 10;
+static const uint32_t BUZZER_DUTY_OFF = (1 << BUZZER_BITS) - 1;  // 最大値 = 常に HIGH
+
 void buzzer_idle() {
-  noTone(BUZZER_PIN);
+  ledcWrite(BUZZER_PIN, BUZZER_DUTY_OFF);  // 停止中は HIGH(9012のモジュールは、LOWで鳴るため。試験で確認済み)
+}
+
+// 起動時に1回だけ呼ぶ
+void buzzer_init() {
   pinMode(BUZZER_PIN, OUTPUT);
-  digitalWrite(BUZZER_PIN, HIGH);  // 停止中は HIGH(9012のモジュールは、LOWで鳴るため。試験で確認済み)
+  digitalWrite(BUZZER_PIN, HIGH);
+  ledcAttach(BUZZER_PIN, 1000, BUZZER_BITS);
+  buzzer_idle();
 }
 
 void led_off() {
@@ -794,7 +806,7 @@ void alert_task(void *arg) {
     in_gap = false;
     waiting = false;
     if (ALERT_MELODY[note] > 0) {
-      tone(BUZZER_PIN, ALERT_MELODY[note]);
+      ledcWriteTone(BUZZER_PIN, ALERT_MELODY[note]);
     } else {
       buzzer_idle();
     }
@@ -1166,6 +1178,8 @@ void setup_wifi_and_time() {
 }
 
 void setup() {
+  setenv("TZ", "JST-9", 1);  // 異常終了などの再起動の直後も、日本時間で表示する
+  tzset();
   Serial.begin(115200);
   delay(500);
   dlogln("");
@@ -1173,7 +1187,7 @@ void setup() {
   soak_ready = SOAK_LOG && LittleFS.begin(true);  // 最初の1回は、フォーマットで、数秒かかる
   dlogf("前回の停止の理由: %s\n", reset_reason_text());
   boot_ms = millis();
-  buzzer_idle();  // 起動の直後に、ブザーを停止の状態(HIGH)にする
+  buzzer_init();  // 起動の直後に、ブザーを停止の状態(HIGH)にする
 
   memset(hist_done, 0, sizeof(hist_done));
 

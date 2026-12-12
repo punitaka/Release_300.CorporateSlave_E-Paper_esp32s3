@@ -10,14 +10,25 @@ static const int BUZZER_PIN = 18;
 // 9012(PNP)駆動なら停止中は HIGH(想定)。停止中にも鳴る・熱を持つ場合は false にして試す
 static const bool BUZZER_IDLE_HIGH = true;
 
+// ブザーのピンは、起動時に1回だけ LEDC(PWM)につなぎ、そのあとは切り離さない。
+// tone() と noTone() は使わない(noTone() の後始末は別のタスクで後から実行されるため、直後に pinMode() すると、
+// 同じメモリを2回解放して、異常終了することがあった)
+static const uint8_t BUZZER_BITS = 10;
+
 void buzzer_idle() {
-  noTone(BUZZER_PIN);
+  ledcWrite(BUZZER_PIN, BUZZER_IDLE_HIGH ? (1 << BUZZER_BITS) - 1 : 0);
+}
+
+// 起動時に1回だけ呼ぶ
+void buzzer_init() {
   pinMode(BUZZER_PIN, OUTPUT);
   digitalWrite(BUZZER_PIN, BUZZER_IDLE_HIGH ? HIGH : LOW);
+  ledcAttach(BUZZER_PIN, 1000, BUZZER_BITS);
+  buzzer_idle();
 }
 
 void beep(unsigned int freq, unsigned long ms) {
-  tone(BUZZER_PIN, freq);
+  ledcWriteTone(BUZZER_PIN, freq);
   delay(ms);
   buzzer_idle();
 }
@@ -49,7 +60,7 @@ void run_sequence(int round_no) {
 void setup() {
   Serial.begin(115200);
   delay(500);
-  buzzer_idle();
+  buzzer_init();
   Serial.println();
   Serial.println("ブザー単体テスト開始");
 }
