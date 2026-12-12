@@ -221,3 +221,14 @@ python tools/make_bitmap.py assets/alert_image.png 450 251 room_monitor/alert_im
 - 画面の日本語の文字: Noto Sans JP(SIL Open Font License 1.1、`FONT_LICENSE_OFL.txt`)
 - Elecrow の公式ドライバーは、含めていません(第5章)
 - センサー: Seeed Studio の Grove SCD30(Sensirion の SCD30 を使用)
+
+## 15. リンク集
+
+**本体: ELECROW CrowPanel ESP32-S3 5.79" E-Paper HMI Display**
+- [製品ページ](https://www.elecrow.com/crowpanel-esp32-5-79-e-paper-hmi-display-with-272-792-resolution-black-white-color-driven-by-spi-interface.html)
+- [Wiki](https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html)
+- [公式サンプル(GitHub)](https://github.com/Elecrow-RD/CrowPanel-ESP32-5.79-E-paper-HMI-Display-with-272-792)
+
+**センサー: Seeed Grove - CO2 & Temperature & Humidity Sensor (SCD30)**
+- [製品ページ](https://www.seeedstudio.com/Grove-CO2-Temperature-Humidity-Sensor-SCD30-p-2911.html)
+- [Wiki](https://wiki.seeedstudio.com/Grove-CO2_Temperature_Humidity_Sensor-SCD30/)
