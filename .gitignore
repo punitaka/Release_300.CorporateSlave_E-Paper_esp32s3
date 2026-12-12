@@ -1,0 +1,15 @@
+# 秘密情報(Wi-Fi、Microsoft Entra ID など)
+secrets.h
+
+# Elecrowの公式ドライバー(ライセンスの表記が無いので、含めない)
+EPD.cpp
+EPD.h
+EPD_Init.cpp
+EPD_Init.h
+EPDfont.h
+spi.cpp
+spi.h
+
+# ツールの出力
+assets/preview/
+__pycache__/
