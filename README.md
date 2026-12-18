@@ -1,6 +1,30 @@
-# 部屋の空気モニター + メールアラート(E-Paper 版)
+# 【社畜パトランプ最新作】部屋の空気モニター + メールアラート(E-Paper 版)
+
+[![Arduino](https://img.shields.io/badge/Arduino-ESP32--S3-00979D?logo=arduino&logoColor=white)](https://docs.espressif.com/projects/arduino-esp32/en/latest/)
+[![Microsoft Graph](https://img.shields.io/badge/Microsoft_Graph-Mail.Read-0078D4?logo=microsoft&logoColor=white)](https://learn.microsoft.com/graph/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![YouTube](https://img.shields.io/badge/YouTube-制作動画-FF0000?logo=youtube&logoColor=white)](https://youtu.be/g6GiUd_0dvk)
+
+> **部屋の空気を見える化し、大事なメールを、目と耳で気づけるようにする。**
+>
+> 本リポジトリは、CrowPanel ESP32 E-Paper 5.79インチに、部屋の CO2・気温・湿度を表示し、Exchange Online に新着メールが届くと、画像・ブザー・LED で知らせるプログラムです。
+
+<p align="center">
+  <a href="https://youtu.be/g6GiUd_0dvk">
+    <img src="https://img.youtube.com/vi/g6GiUd_0dvk/maxresdefault.jpg" alt="【ESP32】5.79インチE-Paperで「CO2モニター＆緊急メール通知機」を自作！｜社畜パトランプ最新作" width="720">
+  </a>
+</p>
+
+<p align="center"><strong>画像をクリックすると、制作動画を再生します。</strong><br>
+【ESP32】5.79インチE-Paperで「CO2モニター＆緊急メール通知機」を自作！｜社畜パトランプ最新作</p>
 
 > **作成中です。** 連続運転の検証と、センサーの校正のあとに、内容を確定します。
+
+## 制作動画
+
+制作の過程と、実機の動作は、以下の動画で紹介しています。
+
+[**【ESP32】5.79インチE-Paperで「CO2モニター＆緊急メール通知機」を自作！｜社畜パトランプ最新作**](https://youtu.be/g6GiUd_0dvk)
 
 CrowPanel の E-Paper(電子ペーパー)に、**部屋の CO2・気温・湿度**を表示し、**新しいメールが届くと、画像・ブザー・LED で知らせる**装置です。
 
@@ -214,6 +238,12 @@ python tools/make_bitmap.py assets/alert_image.png 450 251 room_monitor/alert_im
 | `buzzer_test/`、`scd30_test/`、`button_test/`、`hw_test/` | 部品ごとの、確認用のスケッチ |
 | `tools/` | 文字と画像を、変換するスクリプト |
 | `assets/` | アラート画像の元ファイル |
+
+## 関連プロジェクト
+
+- [メールアラート・パトランプ](https://github.com/punitaka/Release_CorporateSlavePatrolLamp) — メール通知をパトランプとブザーで知らせるシリーズの基礎プロジェクト
+- [DP192 デジタルホン・メールアラート](https://github.com/punitaka/Release_CorporateSlaveDigitalPhoneDP192) — 1996年製デジタルホンをESP32-C3で再生した関連プロジェクト
+- [Regional Engineer — YouTubeチャンネル](https://www.youtube.com/@regional-engineer)
 
 ## 14. ライセンスと出典
 
